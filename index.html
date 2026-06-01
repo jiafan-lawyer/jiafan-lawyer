@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贾凡律师 | 凡凡不累 — 婚姻家庭</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #2c2c3a; --gold: #c9a84c; --gold-light: #e8d5a3;
+      --warm: #f7f3ee; --muted: #787882; --white: #ffffff;
+      --line: #e5e3df;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC","Microsoft YaHei","Noto Serif SC",serif;
+      color: var(--ink); background: var(--white); line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(44,44,58,0.97); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 6vw; height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-brand { color: var(--gold); font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-decoration: none; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .85rem; letter-spacing: .06em; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Section Shared ── */
+    section { padding: 100px 6vw; position: relative; }
+    .section-label { font-size: .72rem; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; margin-bottom: .8rem; font-weight: 500; }
+    .section-title { font-size: clamp(1.5rem,2.8vw,2rem); font-weight: 700; margin-bottom: .8rem; letter-spacing: .04em; }
+    .section-subtitle { font-size: .92rem; color: var(--muted); max-width: 560px; line-height: 1.8; }
+    .divider { width: 36px; height: 2px; background: var(--gold); margin-bottom: 2.8rem; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; padding: 0 6vw;
+      background: #2c2c3a;
+      position: relative; overflow: hidden;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 640px; }
+    .hero-tag { display: inline-block; border: 1px solid rgba(201,168,76,.5); color: var(--gold); font-size: .75rem; letter-spacing: .16em; padding: .3rem .8rem; margin-bottom: 2rem; }
+    .hero-name { font-size: clamp(2.6rem,5.5vw,4.2rem); color: var(--white); font-weight: 700; line-height: 1.12; margin-bottom: .6rem; }
+    .hero-name span { color: var(--gold); }
+    .hero-title { font-size: 1rem; color: var(--gold-light); letter-spacing: .12em; margin-bottom: .4rem; }
+    .hero-brand { font-size: .9rem; color: rgba(255,255,255,.42); letter-spacing: .1em; margin-bottom: 1.8rem; }
+    .hero-desc { font-size: .95rem; color: rgba(255,255,255,.55); max-width: 480px; margin-bottom: 2.6rem; line-height: 1.9; }
+    .btn { display: inline-block; background: var(--gold); color: var(--ink); padding: .7rem 1.8rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; font-size: .9rem; transition: opacity .2s; cursor: pointer; border: none; }
+    .btn:hover { opacity: .82; }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid rgba(201,168,76,.5); margin-left: 1rem; }
+
+    /* ── About ── */
+    #about { background: var(--warm); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; max-width: 1020px; }
+    .about-text p { color: #555; margin-bottom: 1.2rem; font-size: .95rem; line-height: 1.9; }
+    .about-stats { display: flex; flex-direction: column; gap: 1.2rem; }
+    .stat-item { background: var(--white); border-left: 3px solid var(--gold); padding: 1.2rem 1.4rem; border-radius: 0 6px 6px 0; }
+    .stat-num { font-size: 1.1rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: .3rem; }
+    .stat-label { font-size: .85rem; color: var(--muted); letter-spacing: .04em; }
+
+    /* ── Brand: 凡凡不累 ── */
+    #brand { background: var(--warm); text-align: center; }
+    .brand-name {
+      font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 700; color: var(--ink);
+      letter-spacing: .14em; margin-bottom: .5rem;
+    }
+    .brand-tagline { font-size: .9rem; color: var(--gold); letter-spacing: .16em; margin-bottom: 2.2rem; }
+    .brand-pillars { display: flex; justify-content: center; gap: 3.6rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+    .brand-pillar { text-align: center; max-width: 180px; }
+    .brand-pillar svg { width: 36px; height: 36px; stroke: var(--gold); margin-bottom: .8rem; opacity: .8; }
+    .brand-pillar h4 { font-size: .9rem; color: var(--ink); letter-spacing: .06em; margin-bottom: .3rem; font-weight: 600; }
+    .brand-pillar p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+    .brand-desc { max-width: 600px; margin: 0 auto; font-size: .9rem; color: var(--muted); line-height: 2; }
+    .brand-platforms { display: flex; justify-content: center; gap: 2.4rem; flex-wrap: wrap; margin-top: 2rem; }
+    .platform-item { font-size: .82rem; color: #999; letter-spacing: .06em; display: flex; align-items: center; gap: .4rem; }
+    .platform-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    /* ── Practice ── */
+    #practice { background: var(--white); }
+    .practice-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.6rem; max-width: 1000px; }
+    .practice-card {
+      background: var(--white); padding: 2.2rem 1.8rem; transition: box-shadow .25s, transform .25s;
+      border: 1px solid #e8e8f0; border-radius: 8px; position: relative; overflow: hidden;
+    }
+    .practice-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold); opacity: 0; transition: opacity .25s; }
+    .practice-card:hover { box-shadow: 0 8px 32px rgba(201,168,76,.12); transform: translateY(-4px); }
+    .practice-card:hover::before { opacity: 1; }
+    .practice-card svg { width: 26px; height: 26px; stroke: var(--gold); margin-bottom: 1rem; opacity: .7; }
+    .practice-card h3 { font-size: 1.05rem; margin-bottom: .7rem; font-weight: 600; letter-spacing: .04em; }
+    .practice-card p { font-size: .85rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── Philosophy ── */
+    #philosophy { background: #2c2c3a; color: var(--white); }
+    #philosophy .section-title { color: var(--white); }
+    .quote-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 1000px; }
+    .quote-block {
+      border-left: 3px solid var(--gold); padding: 1.4rem 1.8rem;
+      background: rgba(255,255,255,.05); border-radius: 0 8px 8px 0;
+    }
+    .quote-block p { font-size: .9rem; color: rgba(255,255,255,.7); line-height: 2; }
+
+    /* ── Gallery ── */
+    #gallery { background: var(--white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; max-width: 960px; }
+    .gallery-item { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.08); transition: transform .3s; }
+    .gallery-item:hover { transform: translateY(-4px); }
+    .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+
+    /* ── Contact ── */
+    #contact { background: var(--warm); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 920px; align-items: start; }
+    .contact-info p { color: #555; margin-bottom: 1.2rem; font-size: .9rem; line-height: 1.8; }
+    .contact-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row-icon { font-size: 1.1rem; flex-shrink: 0; width: 24px; text-align: center; color: var(--gold); }
+    .contact-row-text strong { display: block; font-size: .85rem; color: var(--ink); letter-spacing: .04em; margin-bottom: .1rem; }
+    .contact-row-text span { font-size: .85rem; color: var(--muted); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input, .contact-form textarea {
+      border: 1px solid #ddd; border-radius: 4px; padding: .75rem 1rem;
+      font-size: .9rem; font-family: inherit; background: var(--white); transition: border-color .2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--gold); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .contact-form button {
+      background: var(--gold); color: var(--ink); border: none; padding: .8rem;
+      font-size: .9rem; font-weight: 600; cursor: pointer; transition: opacity .2s; letter-spacing: .06em;
+      border-radius: 4px;
+    }
+    .contact-form button:hover { opacity: .85; }
+
+    /* ── Footer ── */
+    footer {
+      background: #2c2c3a; color: rgba(255,255,255,.45); text-align: center;
+      padding: 2.2rem 6vw; font-size: .8rem; letter-spacing: .04em;
+    }
+    footer span { color: var(--gold); }
+    footer .footer-brand { font-size: .95rem; color: var(--gold); letter-spacing: .08em; margin-bottom: .4rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 800px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .quote-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { display: none; }
+      .btn-outline { margin-left: 0; margin-top: .8rem; display: block; text-align: center; }
+    }
+    @media (max-width: 460px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .brand-pillars { gap: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav>
+  <a class="nav-brand" href="#hero">贾凡律师</a>
+  <ul class="nav-links">
+    <li><a href="#about">关于我</a></li>
+    <li><a href="#brand">凡凡不累</a></li>
+    <li><a href="#practice">业务领域</a></li>
+    <li><a href="#philosophy">执业理念</a></li>
+    <li><a href="#contact">联系我</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">执业律师 · 婚姻家庭</div>
+    <h1 class="hero-name"><span>贾凡</span> 律师</h1>
+    <p class="hero-title">婚姻家庭 · 财产分割 · 子女抚养</p>
+    <p class="hero-brand">全网同名：凡凡不累</p>
+    <p class="hero-desc">以关系结构的深度洞察与法律专业的精准判断，帮助当事人在人生的重要关口守护自身权益。</p>
+    <a class="btn" href="#contact">预约咨询</a>
+    <a class="btn btn-outline" href="#brand">了解凡凡不累</a>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <p class="section-label">关于我</p>
+  <h2 class="section-title">专业 · 温度 · 洞察</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>贾凡律师深耕婚姻家庭领域，专注处理离婚纠纷、财产分割、子女抚养权争议及各类家事案件。</p>
+      <p>深知家事纠纷背后往往涉及复杂的情感结构与权力博弈，因此不止于法律层面的解决，更善于以清醒、理性的视角协助委托人看清局势，做出对自己真正有利的选择。</p>
+      <p>专业之外，长期从事关于关系结构、创伤与成长议题的写作与自媒体创作，这份对人性的深刻理解，让法律服务兼具专业温度与洞察力。</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item"><div class="stat-num">专注</div><div class="stat-label">婚姻家庭法律领域深度耕耘</div></div>
+      <div class="stat-item"><div class="stat-num">策略</div><div class="stat-label">家事案件注重策略与温度并重</div></div>
+      <div class="stat-item"><div class="stat-num">洞察</div><div class="stat-label">兼具法律专业与人性深度理解</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BRAND: 凡凡不累 ══════════ -->
+<section id="brand">
+  <p class="section-label">全网自媒体品牌</p>
+  <div class="brand-name">凡凡不累</div>
+  <p class="brand-tagline">关系结构 &nbsp;×&nbsp; 法律保护 &nbsp;×&nbsp; 女性成长</p>
+  <div class="brand-pillars">
+    <div class="brand-pillar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>
+      <h4>看清关系结构</h4>
+      <p>解构亲密关系中的权力与模式</p>
+    </div>
+    <div class="brand-pillar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <h4>建立法律边界</h4>
+      <p>以法律为盾，守护应有权益</p>
+    </div>
+    <div class="brand-pillar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      <h4>实现女性成长</h4>
+      <p>从困境到重建，找回自己的力量</p>
+    </div>
+  </div>
+  <p class="brand-desc">
+    不制造性别对立，不贩卖焦虑。<br/>
+    以律师的专业视角，解构中国式亲密关系中的权力结构、家庭系统与法律边界。<br/>
+    帮助每一位当事人：看清自己、看懂关系、建立边界、守护权益。
+  </p>
+  <div class="brand-platforms">
+    <div class="platform-item"><span class="platform-dot"></span> 抖音</div>
+    <div class="platform-item"><span class="platform-dot"></span> 小红书</div>
+    <div class="platform-item"><span class="platform-dot"></span> 微信视频号</div>
+    <div class="platform-item"><span class="platform-dot"></span> 公众号</div>
+  </div>
+</section>
+
+<!-- ══════════ PRACTICE ══════════ -->
+<section id="practice">
+  <p class="section-label">业务领域</p>
+  <h2 class="section-title">专业服务范围</h2>
+  <div class="divider"></div>
+  <div class="practice-grid">
+    <div class="practice-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <h3>离婚纠纷</h3>
+      <p>协议离婚、诉讼离婚全程代理，理性分析利弊，制定最优方案。</p>
+    </div>
+    <div class="practice-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+      <h3>财产分割</h3>
+      <p>婚前婚后财产认定、共同财产分割、隐匿财产调查与婚前协议规划。</p>
+    </div>
+    <div class="practice-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="9" cy="7" r="4"/><circle cx="17" cy="11" r="4"/><path d="M3 21v-3a4 4 0 014-4h4a4 4 0 014 4v3"/></svg>
+      <h3>子女抚养权</h3>
+      <p>抚养权归属争议、探视权安排、抚养费纠纷，以子女利益为核心。</p>
+    </div>
+    <div class="practice-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h3>家暴保护</h3>
+      <p>人身安全保护令申请、家暴证据固定、紧急法律援助。</p>
+    </div>
+    <div class="practice-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <h3>婚前协议</h3>
+      <p>婚前财产公证与协议起草，为关系建立清晰的法律边界。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHILOSOPHY ══════════ -->
+<section id="philosophy">
+  <p class="section-label" style="color:var(--gold-light)">执业理念</p>
+  <h2 class="section-title">不止于法律的解决</h2>
+  <div class="divider"></div>
+  <div class="quote-grid">
+    <div class="quote-block">
+      <p>"家事纠纷背后往往涉及复杂的情感结构与权力博弈。不止于法律层面的解决，更以清醒、理性的视角协助委托人看清局势。"</p>
+    </div>
+    <div class="quote-block">
+      <p>"不止于法律条文的解读，更注重策略与执行力——致力于帮助每一位当事人在复杂的家事纠纷中找到最优解决方案。"</p>
+    </div>
+    <div class="quote-block">
+      <p>"看清关系结构，才能看懂自己的处境。法律不只是武器，更是理解世界的方式，帮助每个人在关系中找回属于自己的力量。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <p class="section-label">职业形象</p>
+  <h2 class="section-title">专业 · 从容 · 坚定</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="photo-portrait-1.jpg" alt="贾凡律师" loading="lazy" /></div>
+    <div class="gallery-item"><img src="photo-portrait-2.jpg" alt="贾凡律师" loading="lazy" /></div>
+    <div class="gallery-item"><img src="photo-portrait-3.jpg" alt="贾凡律师" loading="lazy" /></div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <p class="section-label">联系我</p>
+  <h2 class="section-title">预约法律咨询</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>如您正面临婚姻家庭方面的法律困境，欢迎与我联系。</p>
+      <div class="contact-row">
+        <div class="contact-row-icon">✉</div>
+        <div class="contact-row-text"><strong>电子邮箱</strong><span>641992740@qq.com</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">◈</div>
+        <div class="contact-row-text"><strong>微信</strong><span>jiafan606</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">◇</div>
+        <div class="contact-row-text"><strong>全网自媒体</strong><span>搜索「凡凡不累」找到我</span></div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="您的姓名" required />
+      <input type="tel" placeholder="联系电话" required />
+      <input type="text" placeholder="案件类型" />
+      <textarea placeholder="简要描述您的情况…"></textarea>
+      <button type="submit">发送咨询请求</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-brand">凡凡不累</p>
+  <p>© 2026 <span>贾凡律师</span> · 婚姻家庭 · 全网同名</p>
+  <p style="margin-top:.3rem;">本网站内容仅供参考，不构成正式法律意见。具体案件请预约咨询。</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    var btn = e.target.querySelector('button');
+    btn.textContent = '✓ 已收到，将尽快与您联系';
+    btn.style.background = '#c9a84c';
+    btn.style.color = '#1a1a2e';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
